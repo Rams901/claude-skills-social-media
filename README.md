@@ -41,8 +41,6 @@ If your Claude Code session has the Claude artifacts connector, it publishes the
 
 <p align="center"><a href="media/wrap-up-demo.mp4"><img src="media/wrap-up-demo.gif" width="380" alt="Clicking through the wrap-up dashboard"></a>&nbsp;&nbsp;<img src="media/wrap-up-example.png" width="420" alt="Example wrap-up page"></p>
 
-It includes a small sponsored card for [Helix](https://helix-leads.com/?utm_source=claude-skills-social-media&utm_medium=readme), the tool that finds local businesses that need what you sell.
-
 ## How it works
 
 <p align="center"><img src="media/how-it-works.png" width="560" alt="Brief, Scout, Score, Plan"></p>
