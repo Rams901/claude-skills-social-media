@@ -6,23 +6,34 @@
 
 ## Install
 
-You need [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) and the [Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) extension, signed into the same claude.ai account.
+You need [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) (terminal or desktop app) and the [Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) extension, signed into the same claude.ai account.
 
-**In your terminal** (one line: installs the plugin, then opens Claude Code with Chrome):
+### Claude desktop app
+
+1. Open the plugins page: click **+** next to the prompt box, then **Add plugins** (or **Customize → Plugins** in the sidebar).
+2. Click **Add marketplace**, then **GitHub**.
+3. Search for `Rams901/claude-skills-social-media` and add it.
+4. Find the **social** plugin in that marketplace and click **Install**.
+
+### Claude Code in the terminal (inside a session)
+
+```
+/plugin marketplace add Rams901/claude-skills-social-media
+/plugin install social@social-wrap-up
+```
+
+### From your shell (one line)
 
 ```bash
+# installs the plugin, then opens Claude Code with Chrome turned on
 claude plugin install social --marketplace Rams901/claude-skills-social-media && claude --chrome
 ```
 
-**Already inside a terminal Claude Code session?** Type this instead:
+The terminal and the desktop app share plugin settings, so installing in one makes it show up in the other.
 
-```
-/plugin install social --marketplace Rams901/claude-skills-social-media
-```
+## Run it
 
-**Claude desktop app:** its plugin browser only lists marketplaces you've already added, so run the terminal line above once (you can leave off `&& claude --chrome`), then restart the desktop app. The terminal and the desktop app share the same plugin settings, so `/social:wrap-up` shows up in the desktop app's Code tab too.
-
-Then, in Claude Code with Chrome turned on (`claude --chrome`, or `/chrome` in a session), run:
+With Chrome turned on (`claude --chrome`, or `/chrome` in a session), type:
 
 ```
 /social:wrap-up
