@@ -1,0 +1,5 @@
+# Your own brief and run output stay local
+brief.md
+runs/
+history/
+.DS_Store
