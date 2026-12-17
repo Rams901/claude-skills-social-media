@@ -8,32 +8,25 @@
 
 You need [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) and the [Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) extension, signed into the same claude.ai account.
 
-Paste this into Claude Code:
+**Option 1: in your terminal** (one line, then Claude Code opens with Chrome):
+
+```bash
+claude plugin marketplace add Rams901/claude-skills-social-media && claude plugin install social@social-wrap-up && claude --chrome
+```
+
+**Option 2: inside Claude Code** (terminal or desktop app), type:
 
 ```
 /plugin install social --marketplace Rams901/claude-skills-social-media
 ```
 
-Then start Claude Code with Chrome in any folder, and run it:
-
-```bash
-claude --chrome
-```
+Then, in Claude Code with Chrome turned on (`claude --chrome`, or `/chrome` in a session), run:
 
 ```
 /social:wrap-up
 ```
 
-On the first run, Claude asks for your product, your handles and your competitors, and saves them to `brief.md` in that folder.
-
-<details><summary>Older Claude Code, or install from the terminal</summary>
-
-```bash
-claude plugin marketplace add Rams901/claude-skills-social-media
-claude plugin install social@social-wrap-up
-```
-
-</details>
+On the first run, Claude asks for your product, your handles and your competitors, and saves them to `brief.md` in the folder you started Claude Code from.
 
 ## What you get
 
