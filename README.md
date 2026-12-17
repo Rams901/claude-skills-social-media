@@ -8,17 +8,19 @@
 
 You need [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) and the [Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) extension, signed into the same claude.ai account.
 
-**Option 1: in your terminal** (one line, then Claude Code opens with Chrome):
+**In your terminal** (one line: installs the plugin, then opens Claude Code with Chrome):
 
 ```bash
-claude plugin marketplace add Rams901/claude-skills-social-media && claude plugin install social@social-wrap-up && claude --chrome
+claude plugin install social --marketplace Rams901/claude-skills-social-media && claude --chrome
 ```
 
-**Option 2: inside Claude Code** (terminal or desktop app), type:
+**Already inside a terminal Claude Code session?** Type this instead:
 
 ```
 /plugin install social --marketplace Rams901/claude-skills-social-media
 ```
+
+**Claude desktop app:** its plugin browser only lists marketplaces you've already added, so run the terminal line above once (you can leave off `&& claude --chrome`), then restart the desktop app. The terminal and the desktop app share the same plugin settings, so `/social:wrap-up` shows up in the desktop app's Code tab too.
 
 Then, in Claude Code with Chrome turned on (`claude --chrome`, or `/chrome` in a session), run:
 
