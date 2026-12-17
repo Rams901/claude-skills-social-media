@@ -29,8 +29,17 @@ On the first run, Claude asks for your product, your handles and your competitor
 | `/running-ads-loop self` | Reads your own TikTok and YouTube posts, compares each one to your usual views, finds 3 to 5 patterns behind what worked, and plans 5 to 7 posts for next week. |
 | `/running-ads-loop competitors` | Finds competitor posts that got 3x or more their usual views, checks how well each fits your product, and plans adapted posts. It takes the structure, never the wording or footage. |
 | `/running-ads-loop ads` | Ad ideas from TikTok search, TikTok Creative Center, YouTube, X or Meta Ad Library. |
+| `/running-ads-loop wrap-up` | Your year wrap-up as one HTML page: your usual views, your best posts, why they worked, the competitor check, what to do next, and next week's plan. Runs `self` and `competitors` first if there's no recent run. |
 
 Add a focus after the mode, such as a competitor name (`/running-ads-loop competitors HighLevel`), or `--analyze-only` to stop before planning.
+
+## Your year wrap-up
+
+`/running-ads-loop wrap-up` turns the latest runs and the saved history into one page you can open in any browser (`runs/<date>-wrap-up/wrap-up.html`). Every number on it was read on screen.
+
+<p align="center"><img src="media/wrap-up-example.png" width="620" alt="Example wrap-up page: posts read, usual views, best posts ranked by how far they beat the usual"></p>
+
+It includes a small sponsored card for [Helix](https://helix-leads.com/?utm_source=claude-skills-social-media&utm_medium=readme), the tool that finds local businesses that need what you sell.
 
 ## How it works
 
@@ -40,6 +49,7 @@ Add a focus after the mode, such as a competitor name (`/running-ads-loop compet
 2. **Scout:** the `post-scout` subagent (Sonnet) opens each account in Chrome and copies captions and view counts exactly as shown.
 3. **Score:** `post-scorer` (Opus) compares every post to the account's median views and rates hook, fit and proof. Each judgment quotes the post, and each number shows its formula.
 4. **Plan:** `idea-planner` (Opus) writes next week's posts. Each one has a day, platform, hook, beats and the evidence behind it.
+5. **Wrap-up** (optional): `report-builder` (Opus) turns it all into `wrap-up.html`.
 
 It also remembers between runs. `history/` keeps a row per post, competitor wins, up to 15 learnings and past plans, so the next run builds on the last one and doesn't repeat a hook.
 
@@ -56,8 +66,8 @@ Each run writes a folder under `runs/`: `posts.md`, `scores.md`, `findings.md`, 
 
 ```
 .claude/
-  skills/   running-ads-loop · fetching-posts · scoring-posts · planning-next-week-posts · planning-ad-ideas
-  agents/   post-scout · post-scorer · idea-planner
+  skills/   running-ads-loop · fetching-posts · scoring-posts · planning-next-week-posts · planning-ad-ideas · building-wrap-up
+  agents/   post-scout · post-scorer · idea-planner · report-builder
 CLAUDE.md          rules for the loop
 brief.example.md   copy to brief.md
 ```

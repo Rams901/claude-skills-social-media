@@ -1,7 +1,7 @@
 ---
 name: running-ads-loop
-description: Runs the social research loop by delegating to post-scout, post-scorer, and idea-planner. Modes are self (our own TikTok and YouTube performance), competitors (where competitors went viral, compared to our product), and ads (ad ideas from search and ad libraries). Use when the user types /running-ads-loop or asks to analyze our posts, check competitors, or plan next week's posts in this repo.
-argument-hint: "self | competitors | ads [optional focus, such as a competitor name] [--analyze-only]"
+description: Runs the social research loop by delegating to post-scout, post-scorer, idea-planner, and report-builder. Modes are self (our own TikTok and YouTube performance), competitors (where competitors went viral, compared to our product), ads (ad ideas from search and ad libraries), and wrap-up (a year wrap-up page covering both). Use when the user types /running-ads-loop or asks to analyze our posts, check competitors, plan next week's posts, or build a wrap-up in this repo.
+argument-hint: "self | competitors | ads | wrap-up [optional focus, such as a competitor name] [--analyze-only]"
 disable-model-invocation: true
 ---
 
@@ -16,6 +16,7 @@ The first word of `$ARGUMENTS` is the mode:
 - `self`: our own TikTok and YouTube accounts. What is giving better results, and which patterns repeat. Saves results to `history/` so the next run builds on them.
 - `competitors`: the competitor accounts in `brief.md`. Where they went viral, and what that means for our product.
 - `ads`: the original ad-idea loop over search results and ad libraries.
+- `wrap-up`: a year wrap-up page (`wrap-up.html`) with views summaries, best posts, patterns, the competitor check, action items, and next week's plan. See step 7.
 
 If the mode is missing, ask which one. The rest of `$ARGUMENTS` is an optional focus. Pass it through. It does not replace `brief.md`. If `--analyze-only` is present, stop after step 5 and skip ideas.
 
@@ -27,6 +28,7 @@ If the mode is missing, ask which one. The rest of `$ARGUMENTS` is an optional f
 - [ ] post-scorer finished and the score gate passed
 - [ ] History updated and the history gate passed (`self` and `competitors`)
 - [ ] idea-planner finished and the idea gate passed (unless `--analyze-only`)
+- [ ] `wrap-up`: report-builder finished and the wrap-up gate passed
 - [ ] User got the short recap
 
 ## 1. Brief
@@ -103,6 +105,25 @@ Idea gate for `next-week.md`:
 
 Idea gate for `ideas.md`: 6 to 10 ideas, each with one source post id, one format (`static` or `motion`), and one thing it changes, and no statistic that is absent from `approved_claims`.
 
-## 7. Recap
+## 7. Wrap-up
 
-Reply with the run folder, the post count, the top 3 findings in one line each, and the titles of next week's posts or of the ad ideas. Do not paste the posts. Do not offer to publish, post, boost, or render anything. That is outside this loop.
+`wrap-up` mode only. It needs a `self` run, and uses a `competitors` run if the brief lists competitors.
+
+1. Look in `runs/` for the newest `-self` folder and the newest `-competitors` folder from the last 7 days that each have `next-week.md`. For each one that is missing, run steps 2 to 6 in that mode first, in its own run folder. Skip `competitors` if the brief has none.
+2. Create `runs/<YYYY-MM-DD-HHMM>-wrap-up/`.
+3. Delegate to `report-builder`. Tell it the wrap-up folder, the `self` and `competitors` run folders to read, to read `brief.md` and `history/`, to follow the `building-wrap-up` skill, and not to open the web.
+
+Wrap-up gate, checked by you against `wrap-up.html`:
+
+- The file exists and contains no `{{`.
+- It contains `<!-- HELIX-AD:START` exactly once, and the block up to `<!-- HELIX-AD:END -->` matches the one in `.claude/skills/building-wrap-up/template.html`.
+- It has no `<script`, and no `src=` or `href=` pointing anywhere except post URLs from the run ledgers, `helix-leads.com`, and the repository link in the footer.
+- Every multiplier and view count in the top posts and competitor tables appears in `scores.md`, `findings.md`, or `history/`.
+
+If the gate fails, send report-builder back once with the failing lines.
+
+Tell the user the full path to `wrap-up.html` and that it opens in any browser.
+
+## 8. Recap
+
+Reply with the run folder, the post count, the top 3 findings in one line each, and the titles of next week's posts or of the ad ideas. In `wrap-up` mode, add the path to `wrap-up.html` and its title sentence. Do not paste the posts. Do not offer to publish, post, boost, or render anything. That is outside this loop.

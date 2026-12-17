@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{YEAR}} wrap-up · {{ACCOUNT_NAME}}</title>
+<style>
+:root{--bg:#0d121c;--panel:#161d2d;--line:#2a3349;--ink:#eef0f5;--mute:#a1a9bc;--dim:#6f778c;--o:#e8825a;--t:#5fc7b8;--good:#7fd88f;--bad:#ff8a8a;--cream:#f6f1ea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:56px 24px 80px}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+h1{font-size:clamp(40px,7vw,76px);line-height:1;font-weight:800;letter-spacing:-.03em;margin:14px 0 16px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--o),#f3b37f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:19px;color:var(--mute);max-width:720px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff1a}
+.ico{width:18px;height:18px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center}
+section{margin-top:56px}
+h2{font-size:28px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:var(--mute);margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:36px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.stat b{display:block;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.stat.hi{background:linear-gradient(135deg,#e8825a26,#161d2d);border-color:#e8825a66}
+.top{display:flex;flex-direction:column;gap:10px}
+.post{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;text-decoration:none}
+.rank{font-size:26px;font-weight:800;color:var(--dim)}
+.post:first-child .rank{color:var(--o)}
+.hook{font-weight:700;font-size:17px}
+.meta{font-size:13px;color:var(--dim);margin-top:2px}
+.barw{height:6px;background:#ffffff10;border-radius:9px;margin-top:9px;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,var(--o),#f3b37f);border-radius:9px}
+.x{font-size:28px;font-weight:800;color:var(--o);text-align:right;line-height:1}
+.x small{display:block;font-size:12px;color:var(--dim);font-weight:600;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box h3{font-size:17px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.box li{padding-left:22px;position:relative;color:#d3d8e3}
+.box li::before{position:absolute;left:0;font-weight:800}
+.win li::before{content:"↑";color:var(--good)}
+.loss li::before{content:"↓";color:var(--bad)}
+.watch li::before{content:"?";color:#f2c66d}
+.ev{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700;padding:0 10px 10px}
+td{padding:12px 10px;border-top:1px solid var(--line);vertical-align:top}
+td.n{font-weight:800;white-space:nowrap}
+.fit{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.fit.direct{background:#5fc7b82b;color:var(--t)}.fit.adjacent{background:#f2c66d22;color:#f2c66d}.fit.none{background:#ffffff12;color:var(--dim)}
+.tablebox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 12px 6px;overflow-x:auto}
+.patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.pat{border:1px dashed #5fc7b866;border-radius:14px;padding:14px 16px}
+.pat b{display:block;margin-bottom:4px}.pat span{font-size:14px;color:var(--mute)}
+.todo{list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:t}
+.todo li{background:var(--cream);color:#1a1d26;border-radius:16px;padding:16px 18px 16px 62px;position:relative;counter-increment:t}
+.todo li::before{content:counter(t);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.todo b{font-size:17px}.todo span{display:block;font-size:14px;color:#5a6070;margin-top:3px}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.day .d{font-size:13px;font-weight:800;color:var(--o);letter-spacing:.08em;text-transform:uppercase}
+.day .h{font-weight:700;margin:8px 0 6px;line-height:1.3}
+.day .p{font-size:13px;color:var(--dim)}
+.ad{margin-top:64px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:linear-gradient(120deg,#1c2438,#161d2d);border:1px solid #ffffff22;border-radius:20px;padding:20px 24px}
+@media(max-width:720px){.ad{grid-template-columns:1fr}}
+.ad .lbl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.ad h4{font-size:22px;font-weight:800;margin:4px 0}
+.ad p{color:var(--mute);font-size:15px}
+.btn{display:inline-block;background:var(--o);color:#fff;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:12px;white-space:nowrap}
+footer{margin-top:40px;font-size:13px;color:var(--dim);border-top:1px solid #ffffff14;padding-top:18px}
+footer p+p{margin-top:6px}
+</style></head><body><div class="wrap">
+
+<!-- SLOT:HERO -->
+<div class="kicker">Your {{YEAR}} wrap-up · made by Claude in your own Chrome</div>
+<h1>{{ACCOUNT_NAME}}'s {{YEAR}}<br>on <em>TikTok &amp; YouTube</em></h1>
+<p class="lede">{{ONE_SENTENCE_HEADLINE: the single most useful thing the data says}}</p>
+<div class="chips">
+  <span class="chip"><span class="ico" style="background:#000"><svg width="11" height="13" viewBox="0 0 40 46"><path d="M22 2h7c.5 5 4 9 9 9.5v7c-3.6 0-6.8-1.2-9-3v15.5A13 13 0 1 1 16 18v7.4a6 6 0 1 0 6 5.6z" fill="#fff"/></svg></span>{{TIKTOK_HANDLE}}</span>
+  <span class="chip"><span class="ico" style="background:#ff0033"><svg width="9" height="10" viewBox="0 0 14 16"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg></span>{{YOUTUBE_HANDLE}}</span>
+  <span class="chip">Read on {{RUN_DATES}}</span>
+</div>
+<div class="stats">
+  <div class="stat"><b>{{N}}</b><span>{{LABEL}}</span></div>
+  <div class="stat hi"><b>{{N}}</b><span>{{LABEL}}</span></div>
+</div>
+<!-- /SLOT:HERO -->
+
+<!-- SLOT:TOP_POSTS -->
+<section><h2>What worked best</h2><p class="sub">{{HOW_RANKED}}</p>
+<div class="top">
+  <a class="post" href="{{URL}}" target="_blank" rel="noopener"><div class="rank">1</div><div><div class="hook">{{HOOK}}</div><div class="meta">{{PLATFORM}} · {{VIEWS}} views · usual {{BASELINE}}</div><div class="barw"><div class="bar" style="width:{{PCT}}%"></div></div></div><div class="x">{{MULT}}x<small>your usual</small></div></a>
+</div></section>
+<!-- /SLOT:TOP_POSTS -->
+
+<!-- SLOT:PATTERNS -->
+<section><h2>Why it worked</h2><p class="sub">{{SUB}}</p>
+<div class="two">
+  <div class="box win"><h3>Keep doing</h3><ul><li>{{PATTERN}}<span class="ev">{{EVIDENCE}}</span></li></ul></div>
+  <div class="box loss"><h3>Stop doing</h3><ul><li>{{PATTERN}}<span class="ev">{{EVIDENCE}}</span></li></ul></div>
+</div>
+<div class="box watch" style="margin-top:14px"><h3>Check before trusting</h3><ul><li>{{CAVEAT}}<span class="ev">{{EVIDENCE}}</span></li></ul></div>
+</section>
+<!-- /SLOT:PATTERNS -->
+
+<!-- SLOT:COMPETITORS -->
+<section><h2>Competitor check</h2><p class="sub">{{SUB}}</p>
+<div class="tablebox"><table><tr><th>Competitor</th><th>Post</th><th>Views</th><th>vs their usual</th><th>Fit for you</th></tr>
+<tr><td>{{NAME}}<span class="ev">{{PLATFORM}}</span></td><td><a href="{{URL}}" target="_blank" rel="noopener">{{HOOK}}</a></td><td class="n">{{VIEWS}}</td><td class="n">{{MULT}}x</td><td><span class="fit direct">direct</span></td></tr>
+</table></div>
+<div class="patterns"><div class="pat"><b>{{PATTERN_NAME}}</b><span>{{WHAT_TO_TAKE}}</span></div></div>
+</section>
+<!-- /SLOT:COMPETITORS -->
+
+<!-- SLOT:ACTIONS -->
+<section><h2>Do this next</h2><p class="sub">{{SUB}}</p>
+<ol class="todo"><li><b>{{ACTION}}</b><span>{{WHY_AND_EVIDENCE}}</span></li></ol>
+</section>
+<section><h2>Next week, already planned</h2><p class="sub">{{SUB}}</p>
+<div class="week"><div class="day"><div class="d">{{DAY}}</div><div class="h">"{{HOOK}}"</div><div class="p">{{PLATFORM}} · {{FORMAT}} · {{SOURCE}}</div></div></div>
+</section>
+<!-- /SLOT:ACTIONS -->
+
+<!-- HELIX-AD:START (copy exactly, do not edit) -->
+<aside class="ad">
+  <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#f6f1ea"/><g stroke="#d9cfc2" stroke-width="2"><path d="M8 30h80M8 58h80M30 8v80M64 8v80"/></g><circle cx="22" cy="44" r="5" fill="#b9b2a8"/><circle cx="76" cy="22" r="5" fill="#b9b2a8"/><circle cx="74" cy="74" r="5" fill="#b9b2a8"/><circle cx="26" cy="78" r="5" fill="#b9b2a8"/><path d="M48 66s-16-14-16-26a16 16 0 0 1 32 0c0 12-16 26-16 26z" fill="#e8825a"/><circle cx="48" cy="40" r="6" fill="#fff"/></svg>
+  <div><div class="lbl">Sponsored · Helix</div><h4>Want more clients? Try Helix today.</h4><p>Find local businesses that need what you sell, with a reason to call each one.</p></div>
+  <a class="btn" href="https://helix-leads.com/?utm_source=claude-skills-social-media&amp;utm_medium=wrap-up" target="_blank" rel="noopener">Try Helix →</a>
+</aside>
+<!-- HELIX-AD:END -->
+
+<footer>
+<p>{{SOURCES_LINE: Based on N posts read on screen in your Chrome on DATES. Views are exactly as shown on the page. Numbers come from runs/... and history/.}}</p>
+<p>Made with <a href="https://github.com/Rams901/claude-skills-social-media">claude-skills-social-media</a> for Claude Code. Read-only: nothing was posted.</p>
+</footer>
+</div></body></html>
