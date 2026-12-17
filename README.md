@@ -47,7 +47,7 @@ Make my 2026 social media wrap-up
 
 Start Claude Code with Chrome (`claude --chrome`), then type `/social:wrap-up` or the same plain sentence.
 
-On the first run, Claude asks for your product, your handles and your competitors, and saves them to `brief.md` in that folder. Add `--skip-competitors` to skip the competitor check.
+On the first run, Claude only needs your TikTok or YouTube handle. You can give it your product and competitors yourself, or let it fill them in: it reads your bio and recent posts, searches TikTok and YouTube for accounts like yours, and shows you the draft to confirm. It saves the result to `brief.md` in that folder. Add `--skip-competitors` to skip the competitor check.
 
 ## What you get
 

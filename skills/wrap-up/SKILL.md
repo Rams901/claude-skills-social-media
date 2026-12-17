@@ -30,7 +30,17 @@ Arguments: `--skip-competitors` skips the competitors run. `--rebuild` rebuilds 
 
 ## 1. Brief
 
-If `brief.md` is missing in the current folder, ask for what is needed, write `brief.md` in this shape, and wait for the user to confirm it. Do not delegate before that.
+If `brief.md` is missing in the current folder, build it with the user. Keep the questions short.
+
+1. Ask for their own TikTok handle and/or YouTube channel. This is the only thing you must get from them.
+2. For everything else, ask once: "Do you want to give me your product, audience and competitors, or should I fill them in from your profiles?" Take whatever they give and fill only the gaps.
+3. To fill from profiles: open their accounts in Chrome and read the bio or channel description, the linked website if one is shown, and the captions of a few recent posts. Draft `product`, `icp` and `pain` from that, using their own wording where possible.
+4. To find competitors: search TikTok and YouTube in Chrome for the niche and keywords from their bio and captions. Pick 2 to 4 accounts that make similar content for the same audience and are active recently. Note one line on why each fits.
+5. Show the draft brief and say which lines you filled in yourself. Write `brief.md` only after the user confirms or corrects it. Do not delegate before that.
+
+All of this is read-only: only search and read pages. Never follow, like, message or log in. Leave `approved_claims` as `none` unless the user gives some.
+
+Write `brief.md` in this shape:
 
 ```yaml
 product: One sentence. What the product does for whom.
