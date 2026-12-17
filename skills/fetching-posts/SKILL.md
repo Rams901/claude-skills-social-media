@@ -25,7 +25,7 @@ Account pages:
 
 ## Browse
 
-Work in the Chrome tab group for this session. For each page:
+Work in the Chrome tab group for this session. Other scouts may be working in the same tab group at the same time, so only use tabs you opened yourself. Never read, switch to, navigate or close another tab. Close your own tabs when you finish. For each page:
 
 1. Open the URL in a new tab.
 2. If the page is a login wall, checkpoint, or CAPTCHA that hides the posts, do not type credentials and do not solve it. Mark that source `blocked` and move on. A login popup with a close (X) or "Continue as guest" button is not a wall: close it once. If it comes back and hides the posts, mark the source `blocked`.
@@ -106,5 +106,7 @@ why_it_is_here: recent
 ```
 
 `role` is `self`, `competitor`, or `search`. Set `status` to `ok` when every source returned posts, `partial` when at least one is blocked and another has posts, and `blocked` when none does. Number posts `p1`, `p2`, in the order read.
+
+When the delegation gives you one shard (a single account or competitor), an output file such as `posts-t.md`, and an id prefix such as `t`, fetch only that shard, write that file instead of `posts.md`, and number posts with the prefix (`t1`, `t2`). Shard files are merged by the parent, so do not touch any other ledger file.
 
 Return to the parent only: status, post count, blocked sources, and the file path. Do not paste the posts.

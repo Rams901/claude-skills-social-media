@@ -67,6 +67,6 @@ Append one row per post to `history/ideas-log.md`. Create it with this header if
 |---|---|---|---|---|---|---|---|---|
 ```
 
-Leave `posted_url` empty. When a later `self` run finds a post matching a logged hook, post-scorer may fill it in.
+Leave `posted_url` empty. If the delegation says another planner is running at the same time, do not edit `history/ideas-log.md`: write your rows, without the header, to `ideas-log-rows.md` in your run folder, and the parent appends them. When a later `self` run finds a post matching a logged hook, post-scorer may fill it in.
 
 Return the post titles with day, platform and bucket, plus the file path. Do not propose posting.

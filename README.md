@@ -64,8 +64,8 @@ You can filter it by platform. If your Claude Code session has the Claude artifa
 
 ## How it works
 
-1. **Scout:** a subagent opens each account in your Chrome and copies captions and view counts exactly as shown.
-2. **Score:** each post is compared to that account's usual views. Every judgment quotes the post, and every number shows its formula.
+1. **Scout:** several subagents run at once, one per account, each in its own Chrome tab, copying captions and view counts exactly as shown.
+2. **Score:** your posts and your competitors' are scored at the same time. Each post is compared to that account's usual views. Every judgment quotes the post, and every number shows its formula.
 3. **Plan:** next week's posts, each tied to the evidence behind it.
 4. **Build:** everything goes into the wrap-up page.
 

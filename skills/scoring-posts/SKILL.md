@@ -115,6 +115,8 @@ In `competitors` mode, add for each competitor where they went viral (topics, fo
 
 `history/learnings.md` (both modes). At most 15 bullets. For each finding, confirm the matching bullet (add this run and raise its count), add a new bullet, or mark it `contradicted`. Delete a bullet after it has been contradicted twice, or when it has not been confirmed in the last 6 runs. Keep each bullet to one line.
 
+If the delegation says another scorer is running at the same time, do not edit `history/learnings.md`. Write the bullets you would add, confirm or contradict to `learnings-proposed.md` in your run folder instead, one per line, and the parent applies them.
+
 ```markdown
 # Learnings
 
