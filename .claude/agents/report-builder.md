@@ -1,6 +1,6 @@
 ---
 name: report-builder
-description: Builds the interactive year wrap-up page (wrap-up.html) from history/ and the latest self and competitors runs. Use after post-scorer and idea-planner have finished, when the loop runs in wrap-up mode.
+description: Builds the interactive year wrap-up page (wrap-up.html) from history/ and the latest self and competitors runs. Use after post-scorer and idea-planner have finished, when /social-wrap-up builds the page.
 model: opus
 effort: medium
 maxTurns: 12

@@ -1,6 +1,6 @@
 ---
 name: fetching-posts
-description: Reads live TikTok, YouTube, X, and ad-library posts through Claude in Chrome and writes a source-backed post ledger with on-screen metrics. Use when the post-scout subagent is collecting posts for the loop in self, competitors, or ads mode.
+description: Reads live TikTok and YouTube posts through Claude in Chrome and writes a source-backed post ledger with on-screen metrics. Use when the post-scout subagent is collecting posts for the wrap-up in self or competitors mode.
 user-invocable: false
 ---
 
@@ -12,25 +12,16 @@ Read `brief.md`. The delegation prompt gives the mode, the run folder, the limit
 
 - `self`: open each account under `own_accounts`.
 - `competitors`: open each account under `competitors`, up to 4 competitors. An extra focus names one competitor: open only that one.
-- `ads`: open only the one or two sources listed under `sources`. Add the extra focus to the query. It is not another source.
 
 ## URLs
 
-Replace `HANDLE` with the handle without `@`. Replace `QUERY` with the brief's first query, plus the extra focus if one was given. Write each space as `%20`.
+Replace `HANDLE` with the handle without `@`.
 
-Account pages (`self` and `competitors`):
+Account pages:
 
 - TikTok profile: `https://www.tiktok.com/@HANDLE`
 - YouTube channel videos: `https://www.youtube.com/@HANDLE/videos`
 - YouTube Shorts: `https://www.youtube.com/@HANDLE/shorts`
-
-Search and ad pages (`ads`):
-
-- `tiktok`: `https://www.tiktok.com/search/video?q=QUERY`
-- `tiktok_creative_center`: `https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en`. Set the region, industry, objective, and period filters from `brief.md` (`creative_center` block). Leave them at the page default if the brief has none.
-- `youtube`: `https://www.youtube.com/results?search_query=QUERY`
-- `x`: `https://x.com/search?q=QUERY&src=typed_query&f=live`
-- `meta_ad_library`: `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=QUERY&search_type=keyword_unordered&media_type=all`
 
 ## Browse
 
@@ -41,11 +32,11 @@ Work in the Chrome tab group for this session. For each page:
 3. Dismiss a cookie banner only when it covers the posts. Choose reject or necessary-only when that option is shown.
 4. Scroll at most 3 times on a grid or results page.
 
-Allowed clicks: search box, cookie dismiss, closing a login popup, "Continue as guest", the Creative Center filters, the Latest and Popular sort tabs on a profile or channel, opening a post or video to read it, "see more" or "more" on a caption, and the back button. Never click Follow, Subscribe, Like, Share, Save, Comment, Duet, Stitch, Promote, Boost, Publish, Pay, Buy, or a sign-in submit. Do not type into comment boxes.
+Allowed clicks: cookie dismiss, closing a login popup, "Continue as guest", the Latest and Popular sort tabs on a profile or channel, opening a post or video to read it, "see more" or "more" on a caption, and the back button. Never click Follow, Subscribe, Like, Share, Save, Comment, Duet, Stitch, Promote, Boost, Publish, Pay, Buy, or a sign-in submit. Do not type into comment boxes.
 
 Do not let a video play with sound in the background longer than needed. Pause it once you have read the page.
 
-### Account pages (`self` and `competitors`)
+### Account pages
 
 For each account and platform:
 
@@ -53,10 +44,6 @@ For each account and platform:
 2. Write the follower or subscriber count if the header shows it.
 3. `self`: open posts from newest to oldest, up to the limit, and record each one.
 4. `competitors`: click the Popular sort if the page has one and open the top 4. Then go back to Latest and open the 2 newest. If there is no Popular sort, open the 4 tiles with the highest grid views and the 2 newest. Set `why_it_is_here` to `popular` or `recent`.
-
-### Search and ad pages (`ads`)
-
-Record posts until the ledger has 12, or the source runs out of distinct posts. Open a TikTok or YouTube result to read its metrics when the results page does not show them.
 
 ## Record
 
@@ -66,13 +53,12 @@ Where the metrics are shown:
 
 - TikTok video page: likes, comments, saves (bookmarks), and shares in the side rail. Views are usually only on the profile grid: copy the tile's count into `views` and write `views_from: grid`. Post date is under the author name.
 - YouTube watch page: views and date under the title (expand the description if needed), likes on the like button, and the comment count above the comments. A Short shows likes and comments in the side rail, and its views are on the Shorts grid.
-- TikTok Creative Center: likes, CTR, budget level, objective, and industry as shown on the ad card or detail page.
 
 Take a screenshot of the opening frame of every TikTok post and every Short, and of the thumbnail of every long YouTube video. On these platforms the first frame is the hook. Save it under `<run folder>/shots/` and put the path on the post.
 
 ## Write the ledger
 
-Write `posts.md` in the run folder. Keep the field labels. Leave out a field that does not apply to the platform (for example `ctr` outside Creative Center).
+Write `posts.md` in the run folder. Keep the field labels. Leave out a field that does not apply to the platform.
 
 ```markdown
 # Posts

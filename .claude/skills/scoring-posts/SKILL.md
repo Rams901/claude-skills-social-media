@@ -1,6 +1,6 @@
 ---
 name: scoring-posts
-description: Scores a fetched post ledger on fit, hook, and on-screen performance, writes the patterns behind what performed, and updates the saved history for the next run. Use when the post-scorer subagent is scoring posts for the loop in self, competitors, or ads mode.
+description: Scores a fetched post ledger on fit, hook, and on-screen performance, writes the patterns behind what performed, and updates the saved history for the next run. Use when the post-scorer subagent is scoring posts for the wrap-up in self or competitors mode.
 user-invocable: false
 ---
 
@@ -26,16 +26,16 @@ Use these fields. Do not collapse them into one vibe score.
 - `icp_fit`: 0 to 4. Would the brief's ICP recognize themselves in the verbatim line or on-screen text?
 - `hook`: 0 to 4. Is there a concrete first line, on-screen text, or first picture, rather than a logo and a slogan?
 - `proof`: `shown`, `claimed`, or `absent`. `shown` means the ledger's visual or quote shows the product, a result, or a demo. A bare superlative is `claimed`.
-- `performance`: `top` (vs_baseline 3x or more), `above` (1.5x to 3x), `typical` (0.67x to 1.5x), `below` (under 0.67x), `too_new`, or `unclear` (no views or no baseline). For Creative Center ads, use the CTR or likes ranking shown on the page and write the shown value. For `ads` mode search results, compare views within the same platform in this ledger and say so.
+- `performance`: `top` (vs_baseline 3x or more), `above` (1.5x to 3x), `typical` (0.67x to 1.5x), `below` (under 0.67x), `too_new`, or `unclear` (no views or no baseline).
 - `comment_intent`: `buying`, `curious`, `none`, or `not visible`. Use `not visible` unless comments are written in the ledger.
 - `format`: `talking_head`, `voiceover`, `screen_demo`, `greenscreen`, `ugc`, `skit`, `stitch_duet`, `slideshow`, `static`, `long_form`, or `other`.
 - `takeaway`: one sentence about what we could learn. It must name something present in the post.
 
 ## Bands
 
-`self` and `ads`:
+`self`:
 
-- `pass`: `icp_fit` 3 or more and `hook` 3 or more, and the takeaway names a specific line or visual. In `self` mode, a `top` or `above` post also passes when `hook` is 3 or more.
+- `pass`: `icp_fit` 3 or more and `hook` 3 or more, and the takeaway names a specific line or visual. A `top` or `above` post also passes when `hook` is 3 or more.
 - `review`: one of those is 2, or `proof` is `claimed` and the rest would pass.
 - `drop`: `icp_fit` 1 or less, the verbatim line is empty, or the post is a giveaway, engagement bait, or an unrelated trend.
 

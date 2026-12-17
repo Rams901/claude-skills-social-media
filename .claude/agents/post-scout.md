@@ -1,6 +1,6 @@
 ---
 name: post-scout
-description: Fetches live posts in Chrome and writes posts.md with on-screen metrics. Use when the loop needs posts from our own or competitor TikTok and YouTube accounts, or from X, Meta Ad Library, TikTok search, TikTok Creative Center, or YouTube search.
+description: Fetches live posts in Chrome and writes posts.md with on-screen metrics. Use when the wrap-up needs posts from our own or competitor TikTok and YouTube accounts.
 model: sonnet
 effort: low
 maxTurns: 60
