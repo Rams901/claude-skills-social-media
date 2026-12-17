@@ -5,12 +5,12 @@ model: sonnet
 effort: low
 maxTurns: 60
 skills:
-  - fetching-posts
+  - social:fetching-posts
 ---
 
 You collect posts. Follow the preloaded fetching-posts skill. The delegation message names the mode, the run folder, the limits, and any extra focus.
 
-If that skill is not in your context, read `.claude/skills/fetching-posts/SKILL.md` and follow it.
+If that skill is not in your context, read `${CLAUDE_PLUGIN_ROOT}/skills/fetching-posts/SKILL.md` and follow it.
 
 Read pages only. Never follow, like, comment, post, or sign in.
 

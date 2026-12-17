@@ -4,21 +4,36 @@
 
 <p align="center"><a href="media/wrap-up-demo.mp4"><img src="media/wrap-up-demo.gif" width="400" alt="Claude scouting a TikTok grid, then clicking through the wrap-up dashboard"></a></p>
 
-## Quick start
+## Install
 
 You need [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) and the [Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) extension, signed into the same claude.ai account.
 
+Paste this into Claude Code:
+
+```
+/plugin install social --marketplace Rams901/claude-skills-social-media
+```
+
+Then start Claude Code with Chrome in any folder, and run it:
+
 ```bash
-git clone https://github.com/Rams901/claude-skills-social-media && cd claude-skills-social-media && claude --chrome
+claude --chrome
 ```
 
-Then, inside Claude Code:
-
 ```
-/social-wrap-up
+/social:wrap-up
 ```
 
-On the first run, Claude asks for your product, your handles and your competitors, and saves them to `brief.md`. You can also copy `brief.example.md` to `brief.md` and fill it in yourself.
+On the first run, Claude asks for your product, your handles and your competitors, and saves them to `brief.md` in that folder.
+
+<details><summary>Older Claude Code, or install from the terminal</summary>
+
+```bash
+claude plugin marketplace add Rams901/claude-skills-social-media
+claude plugin install social@social-wrap-up
+```
+
+</details>
 
 ## What you get
 
@@ -31,7 +46,7 @@ On the first run, Claude asks for your product, your handles and your competitor
 - **Do this next:** action items you can tick off.
 - **Next week, already planned:** 5 to 7 posts, each with a hook and a target.
 
-You can filter it by platform. If your Claude Code session has the Claude artifacts connector, the page is created as a Claude artifact, so you can share the link from claude.ai. Otherwise it's saved as `runs/<date>-wrap-up/wrap-up.html`, which opens in any browser.
+You can filter it by platform. If your Claude Code session has the Claude artifacts connector, the page is created as a Claude artifact, so you can share the link from claude.ai. Otherwise it's saved as `runs/<date>-wrap-up/wrap-up.html` in your folder, which opens in any browser.
 
 ## How it works
 

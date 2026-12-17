@@ -1,6 +1,6 @@
 ---
-name: social-wrap-up
-description: Builds your social media year wrap-up. Reads your own TikTok and YouTube posts and your competitors' in Chrome, scores them against each account's usual views, plans next week's posts, and turns it all into one interactive page. Delegates to post-scout, post-scorer, idea-planner, and report-builder. Use when the user types /social-wrap-up or asks for a wrap-up of their social media in this repo.
+name: wrap-up
+description: Builds your social media year wrap-up. Reads your own TikTok and YouTube posts and your competitors' in Chrome, scores them against each account's usual views, plans next week's posts, and turns it all into one interactive page. Delegates to the post-scout, post-scorer, idea-planner, and report-builder subagents. Use when the user types /social:wrap-up or asks for a wrap-up of their social media.
 argument-hint: "[--skip-competitors] [--rebuild]"
 disable-model-invocation: true
 ---
@@ -8,6 +8,10 @@ disable-model-invocation: true
 # Build the wrap-up
 
 You coordinate. You do not browse, score, or invent ideas yourself. Each worker is a subagent with its own context, so page text stays out of this chat. A subagent does not see this conversation. Put every path, the mode, and every constraint in the delegation prompt.
+
+The subagents come with this plugin: `social:post-scout`, `social:post-scorer`, `social:idea-planner`, and `social:report-builder`. Everything is written in the current folder: `brief.md`, `runs/`, and `history/`.
+
+Rules for the whole run: read pages only, and score only what was on screen. Do not publish or post to social media, spend money, send messages, follow or like, or type passwords. If Chrome tools are missing, tell the user to restart with `claude --chrome` or run `/chrome`, and stop.
 
 The wrap-up needs two research runs, `self` and `competitors`, then one build:
 
@@ -27,7 +31,25 @@ Arguments: `--skip-competitors` skips the competitors run. `--rebuild` rebuilds 
 
 ## 1. Brief
 
-If `brief.md` is missing, ask for what is needed, write `brief.md` in the shape of `brief.example.md`, and wait for the user to confirm it. Do not delegate before that.
+If `brief.md` is missing in the current folder, ask for what is needed, write `brief.md` in this shape, and wait for the user to confirm it. Do not delegate before that.
+
+```yaml
+product: One sentence. What the product does for whom.
+icp: Who the posts should feel written for.
+pain: A frustration they would actually say.
+own_accounts:
+  tiktok: "@ourhandle"
+  youtube: "@ourchannel"
+competitors:
+  - name: Competitor A
+    tiktok: "@competitor_a"
+    youtube: "@competitor_a"
+approved_claims:
+  - none
+do_not_claim:
+  - invented statistics
+  - guaranteed outcomes
+```
 
 It needs `product`, `icp`, `pain`, `approved_claims`, `do_not_claim`, `own_accounts` with at least one TikTok handle or YouTube channel, and, unless skipped, at least one entry under `competitors` with a TikTok handle or YouTube channel.
 
@@ -41,7 +63,7 @@ Create `runs/<YYYY-MM-DD-HHMM>-<mode>/` using the current local time. Tell every
 
 ## 4. Fetch
 
-Delegate to `post-scout` and wait until it finishes. Prompt it with the run folder, the mode, and these limits. Everything is read-only.
+Delegate to `social:post-scout` and wait until it finishes. Prompt it with the run folder, the mode, and these limits. Everything is read-only.
 
 - `self`: each account in `own_accounts`. Grid views for up to 20 recent posts per account, and full detail for up to 12 posts per account.
 - `competitors`: up to 4 competitors. For each competitor and platform, grid views for up to 12 recent posts, and full detail for the 4 most popular plus 2 recent posts.
@@ -54,11 +76,11 @@ Fetch gate, checked by you against `posts.md`:
 - Each metric field holds the text exactly as shown, or `not visible`.
 - Each account block has `grid_views`.
 
-If a source is blocked, name it and stop. Ask the user to log in or pass the check in that Chrome tab themselves, then delegate to `post-scout` again for the missing source only. Do not score a ledger that fails the gate.
+If a source is blocked, name it and stop. Ask the user to log in or pass the check in that Chrome tab themselves, then delegate to `social:post-scout` again for the missing source only. Do not score a ledger that fails the gate.
 
 ## 5. Score
 
-Delegate to `post-scorer` and wait. Tell it the mode, to score `posts.md`, and to write `scores.md` and `findings.md` in the same folder. Tell it not to open the web.
+Delegate to `social:post-scorer` and wait. Tell it the mode, to score `posts.md`, and to write `scores.md` and `findings.md` in the same folder. Tell it not to open the web.
 
 Score gate:
 
@@ -81,7 +103,7 @@ If a check fails, send post-scorer back once with the failing rows.
 
 ## 7. Plan
 
-Delegate to `idea-planner`. Tell it the mode and the run folder, to follow `planning-next-week-posts`, to read `brief.md`, `findings.md`, `scores.md`, and `history/`, to write `next-week.md`, not to open the web, and not to use `drop` rows.
+Delegate to `social:idea-planner`. Tell it the mode and the run folder, to follow `planning-next-week-posts`, to read `brief.md`, `findings.md`, `scores.md`, and `history/`, to write `next-week.md`, not to open the web, and not to use `drop` rows.
 
 Plan gate:
 
@@ -92,11 +114,11 @@ Plan gate:
 
 ## 8. Build the page
 
-Create `runs/<YYYY-MM-DD-HHMM>-wrap-up/`. Delegate to `report-builder`. Tell it the wrap-up folder, the `self` and `competitors` run folders to read, to read `brief.md` and `history/`, to follow the `building-wrap-up` skill, and not to open the web.
+Create `runs/<YYYY-MM-DD-HHMM>-wrap-up/`. Delegate to `social:report-builder`. Tell it the wrap-up folder, the `self` and `competitors` run folders to read, to read `brief.md` and `history/`, to follow the `building-wrap-up` skill, and not to open the web.
 
 Wrap-up gate, checked by you against `wrap-up.html`:
 
-- The JSON inside `<script id="data" type="application/json">` parses, and the rest of the file matches `.claude/skills/building-wrap-up/template.html`.
+- The JSON inside `<script id="data" type="application/json">` parses, and the rest of the file matches `${CLAUDE_PLUGIN_ROOT}/skills/building-wrap-up/template.html`.
 - Every multiplier and view count in `top_posts` and `competitors.posts` appears in `scores.md`, `findings.md`, or `history/`.
 - Every `url` is a post URL from the run ledgers, or null.
 

@@ -1,0 +1,12 @@
+{
+  "name": "social-wrap-up",
+  "description": "Social media wrap-up for Claude Code",
+  "owner": { "name": "Ramsis Hammadi" },
+  "plugins": [
+    {
+      "name": "social",
+      "source": "./",
+      "description": "Reads your TikTok and YouTube posts and your competitors' in Chrome, and builds an interactive wrap-up page you can share."
+    }
+  ]
+}

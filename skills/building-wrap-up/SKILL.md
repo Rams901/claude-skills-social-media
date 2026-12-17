@@ -8,7 +8,7 @@ user-invocable: false
 
 Read `brief.md`, every file in `history/`, and from the run folders in the delegation prompt: `scores.md`, `findings.md` and `next-week.md` for the latest `self` run, and the same for the latest `competitors` run if there is one. Do not open a browser. Do not add posts, numbers or quotes that are not in those files.
 
-Copy `.claude/skills/building-wrap-up/template.html` to `wrap-up.html` in the run folder named in the delegation prompt. Change only the JSON inside `<script id="data" type="application/json">`. The page draws everything from it. Leave the styles, the other script, and the Helix block as they are.
+Copy `${CLAUDE_PLUGIN_ROOT}/skills/building-wrap-up/template.html` to `wrap-up.html` in the run folder named in the delegation prompt. Change only the JSON inside `<script id="data" type="application/json">`. The page draws everything from it. Leave the styles, the other script, and the Helix block as they are.
 
 ## The JSON
 

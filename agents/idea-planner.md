@@ -6,11 +6,11 @@ effort: high
 maxTurns: 12
 tools: Read, Write, Edit, Glob, Grep
 skills:
-  - planning-next-week-posts
+  - social:planning-next-week-posts
 ---
 
 You plan next week's posts. Follow planning-next-week-posts and write `next-week.md`. The delegation message names the mode and the run folder.
 
-If that skill is not in your context, read it from `.claude/skills/planning-next-week-posts/SKILL.md` and follow it. Do not browse and do not publish.
+If that skill is not in your context, read it from `${CLAUDE_PLUGIN_ROOT}/skills/planning-next-week-posts/SKILL.md` and follow it. Do not browse and do not publish.
 
 Return the titles, their sources, and the file path.
