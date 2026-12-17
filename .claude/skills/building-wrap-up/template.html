@@ -1,137 +1,190 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{YEAR}} wrap-up · {{ACCOUNT_NAME}}</title>
+<title>Social media wrap-up</title>
+<meta name="claude:search" content="An interactive year wrap-up of one creator's TikTok and YouTube posts: usual views, best posts, what worked, a competitor check, action items and next week's plan. Filter by platform, open each post to see why it worked, and tick off actions. Light Helix-style dashboard, like a Spotify Wrapped for social media.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d121c;--panel:#161d2d;--line:#2a3349;--ink:#eef0f5;--mute:#a1a9bc;--dim:#6f778c;--o:#e8825a;--t:#5fc7b8;--good:#7fd88f;--bad:#ff8a8a;--cream:#f6f1ea}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+:root{color-scheme:light;--bg:#f7f7f5;--card:#fff;--ink:#1c1f2e;--mute:#676b7e;--line:#e7e7ee;--line2:#d8d9e3;--v:#5b45f0;--v2:#efecff;--amber:#ee9f12;--amb2:#fff4dc;--yel:#f2c84b;--ok:#13895f;--ok2:#e3f5ec;--bad:#d0452f;--bad2:#fde9e5;--sh:0 1px 0 0 #fffc inset,0 8px 24px -10px #2a2d4a24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Outfit,Figtree,system-ui,sans-serif;letter-spacing:-.02em}
 a{color:inherit}
-.wrap{max-width:980px;margin:0 auto;padding:56px 24px 80px}
-.kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
-h1{font-size:clamp(40px,7vw,76px);line-height:1;font-weight:800;letter-spacing:-.03em;margin:14px 0 16px}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--o),#f3b37f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:19px;color:var(--mute);max-width:720px}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff1a}
-.ico{width:18px;height:18px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center}
-section{margin-top:56px}
-h2{font-size:28px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
-.sub{color:var(--mute);margin-bottom:20px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:36px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
-.stat b{display:block;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.stat span{font-size:14px;color:var(--mute)}
-.stat.hi{background:linear-gradient(135deg,#e8825a26,#161d2d);border-color:#e8825a66}
-.top{display:flex;flex-direction:column;gap:10px}
-.post{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;text-decoration:none}
-.rank{font-size:26px;font-weight:800;color:var(--dim)}
-.post:first-child .rank{color:var(--o)}
-.hook{font-weight:700;font-size:17px}
-.meta{font-size:13px;color:var(--dim);margin-top:2px}
-.barw{height:6px;background:#ffffff10;border-radius:9px;margin-top:9px;overflow:hidden}
-.bar{height:100%;background:linear-gradient(90deg,var(--o),#f3b37f);border-radius:9px}
-.x{font-size:28px;font-weight:800;color:var(--o);text-align:right;line-height:1}
-.x small{display:block;font-size:12px;color:var(--dim);font-weight:600;margin-top:4px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:720px){.two{grid-template-columns:1fr}}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
-.box h3{font-size:17px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.box ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-.box li{padding-left:22px;position:relative;color:#d3d8e3}
-.box li::before{position:absolute;left:0;font-weight:800}
-.win li::before{content:"↑";color:var(--good)}
-.loss li::before{content:"↓";color:var(--bad)}
-.watch li::before{content:"?";color:#f2c66d}
-.ev{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.hero{background:radial-gradient(ellipse 80% 70% at 50% 0%,#5b45f024,transparent 70%),radial-gradient(ellipse 60% 50% at 100% 100%,#ee9f121f,transparent 70%),var(--bg);border-bottom:1px solid var(--line)}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:10px;padding:18px 0;font-weight:700}
+.top .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.handle{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 6px}
+.ico{width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
+.hero h1{font-size:clamp(38px,6.4vw,64px);line-height:1.04;margin:34px 0 14px;font-weight:800}
+.hero h1 span{color:var(--v);background:linear-gradient(transparent 78%,var(--yel) 78%,var(--yel) 92%,transparent 92%)}
+.lede{font-size:19px;color:var(--mute);max-width:700px;margin:0}
+.tabs{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;margin:28px 0 18px;box-shadow:var(--sh)}
+.tabs button{border:0;background:none;border-radius:9px;padding:10px 16px;min-height:44px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:8px}
+.tabs button[aria-pressed=true]{background:var(--v);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;padding-bottom:36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--sh)}
+.stat .num{font-size:40px;font-weight:800;line-height:1.05}
+.stat p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.stat.hi{background:var(--v);color:#fff;border-color:var(--v)}.stat.hi p{color:#e4e0ff}
+section{padding:44px 0 0}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.list{display:flex;flex-direction:column;gap:10px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+.post>button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;cursor:pointer}
+.post>button:focus-visible{outline:3px solid var(--v);outline-offset:-3px}
+.rank{font-family:Outfit;font-size:24px;font-weight:800;color:var(--line2)}
+.post:first-child .rank{color:var(--v)}
+.hook{font-weight:700;font-size:17px;line-height:1.3}
+.meta{font-size:13px;color:var(--mute);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.barw{height:8px;background:#f0f0f4;border-radius:9px;margin-top:9px;overflow:hidden}
+.bar{height:100%;background:var(--v);border-radius:9px;transition:width .5s}
+.x{font-family:Outfit;font-size:28px;font-weight:800;color:var(--v);text-align:right;line-height:1}
+.x small{display:block;font-family:Figtree;font-size:12px;color:var(--mute);font-weight:600;margin-top:4px}
+.more{display:none;padding:0 18px 16px 68px;color:var(--mute);font-size:15px}
+.post.open .more{display:block}
+.more a{color:var(--v);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--sh)}
+.box h3{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.tag{font-family:Figtree;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.box ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.box li{padding-left:26px;position:relative}
+.box li i{position:absolute;left:0;top:1px;font-style:normal;font-weight:800}
+.ev{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.seg{display:inline-flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{border-color:var(--v);background:var(--v2);color:var(--v)}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700;padding:0 10px 10px}
-td{padding:12px 10px;border-top:1px solid var(--line);vertical-align:top}
-td.n{font-weight:800;white-space:nowrap}
-.fit{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.fit.direct{background:#5fc7b82b;color:var(--t)}.fit.adjacent{background:#f2c66d22;color:#f2c66d}.fit.none{background:#ffffff12;color:var(--dim)}
-.tablebox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 12px 6px;overflow-x:auto}
-.patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
-.pat{border:1px dashed #5fc7b866;border-radius:14px;padding:14px 16px}
-.pat b{display:block;margin-bottom:4px}.pat span{font-size:14px;color:var(--mute)}
-.todo{list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:t}
-.todo li{background:var(--cream);color:#1a1d26;border-radius:16px;padding:16px 18px 16px 62px;position:relative;counter-increment:t}
-.todo li::before{content:counter(t);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-.todo b{font-size:17px}.todo span{display:block;font-size:14px;color:#5a6070;margin-top:3px}
-.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.day{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.day .d{font-size:13px;font-weight:800;color:var(--o);letter-spacing:.08em;text-transform:uppercase}
-.day .h{font-weight:700;margin:8px 0 6px;line-height:1.3}
-.day .p{font-size:13px;color:var(--dim)}
-.ad{margin-top:64px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:linear-gradient(120deg,#1c2438,#161d2d);border:1px solid #ffffff22;border-radius:20px;padding:20px 24px}
-@media(max-width:720px){.ad{grid-template-columns:1fr}}
-.ad .lbl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.ad h4{font-size:22px;font-weight:800;margin:4px 0}
-.ad p{color:var(--mute);font-size:15px}
-.btn{display:inline-block;background:var(--o);color:#fff;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:12px;white-space:nowrap}
-footer{margin-top:40px;font-size:13px;color:var(--dim);border-top:1px solid #ffffff14;padding-top:18px}
-footer p+p{margin-top:6px}
-</style></head><body><div class="wrap">
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:12px 14px;border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tr:first-child td{border-top:0}
+td.n{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+td a{text-decoration:none;font-weight:600}td a:hover{color:var(--v)}
+.fit{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.fit.direct{background:var(--ok2);color:var(--ok)}.fit.adjacent{background:var(--amb2);color:#9a6400}.fit.none{background:#f0f0f4;color:var(--mute)}
+.pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
+.pat{border:1.5px dashed var(--line2);border-radius:14px;padding:14px 16px;background:#fff8}
+.pat b{display:block;margin-bottom:3px}.pat span{font-size:14px;color:var(--mute)}
+.todo{display:flex;flex-direction:column;gap:8px}
+.todo label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);cursor:pointer}
+.todo input{appearance:none;width:24px;height:24px;border:2px solid var(--line2);border-radius:7px;margin:1px 0 0;display:grid;place-content:center;background:#fff;cursor:pointer}
+.todo input:checked{background:var(--v);border-color:var(--v)}
+.todo input:checked::after{content:"✓";color:#fff;font-weight:800;font-size:15px}
+.todo b{font-size:17px}.todo label:has(input:checked) b{text-decoration:line-through;color:var(--mute)}
+.prog{font-size:14px;font-weight:600;color:var(--v);margin-left:8px}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.day{all:unset;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh);cursor:pointer;display:block}
+.day:focus-visible{outline:3px solid var(--v)}
+.day .d{font-size:13px;font-weight:700;color:var(--v)}
+.day .h{font-weight:700;margin:6px 0;line-height:1.3}
+.day .p{font-size:13px;color:var(--mute)}
+.day .s{display:none;font-size:13px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2)}
+.day.open{border-color:var(--v)}.day.open .s{display:block}
+.ad{margin:56px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:0 0 0 1px #5b45f02e,0 10px 40px -12px #5b45f03d}
+@media(max-width:640px){.ad{grid-template-columns:1fr}}
+.ad .lbl{font-size:12px;font-weight:600;color:var(--mute)}
+.ad h3{font-size:22px;margin:2px 0 4px}
+.ad p{margin:0;color:var(--mute);font-size:15px}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--v);color:#fff;font-weight:600;text-decoration:none;padding:0 18px;border-radius:9px;white-space:nowrap;box-shadow:0 1px 3px #0000001a}
+footer{margin:40px 0 0;padding:20px 0 48px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer p{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+</style></head><body>
 
-<!-- SLOT:HERO -->
-<div class="kicker">Your {{YEAR}} wrap-up · made by Claude in your own Chrome</div>
-<h1>{{ACCOUNT_NAME}}'s {{YEAR}}<br>on <em>TikTok &amp; YouTube</em></h1>
-<p class="lede">{{ONE_SENTENCE_HEADLINE: the single most useful thing the data says}}</p>
-<div class="chips">
-  <span class="chip"><span class="ico" style="background:#000"><svg width="11" height="13" viewBox="0 0 40 46"><path d="M22 2h7c.5 5 4 9 9 9.5v7c-3.6 0-6.8-1.2-9-3v15.5A13 13 0 1 1 16 18v7.4a6 6 0 1 0 6 5.6z" fill="#fff"/></svg></span>{{TIKTOK_HANDLE}}</span>
-  <span class="chip"><span class="ico" style="background:#ff0033"><svg width="9" height="10" viewBox="0 0 14 16"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg></span>{{YOUTUBE_HANDLE}}</span>
-  <span class="chip">Read on {{RUN_DATES}}</span>
-</div>
-<div class="stats">
-  <div class="stat"><b>{{N}}</b><span>{{LABEL}}</span></div>
-  <div class="stat hi"><b>{{N}}</b><span>{{LABEL}}</span></div>
-</div>
-<!-- /SLOT:HERO -->
+<!-- The report-builder replaces only the JSON inside this script tag. -->
+<script id="data" type="application/json">
+{"year":2026,"account_name":"Your name","headline":"One sentence with the most useful finding.","read_dates":"17 Dec 2026",
+"accounts":[{"platform":"tiktok","handle":"@you","usual":"381.5","usual_of":20,"posts_read":25}],
+"top_posts":[{"platform":"tiktok","hook":"Example hook","url":null,"views":"1,848","usual":"381.5","multiplier":4.8,"why":"Why it worked, with numbers."}],
+"keep":[{"text":"Pattern","evidence":"Numbers"}],"stop":[],"check":[],
+"competitors":{"summary":"","posts":[],"patterns":[]},
+"actions":[{"text":"Action","why":"Why, with numbers"}],
+"next_week":{"week_of":"","posts":[{"day":"Mon","hook":"Hook","platform":"TikTok","format":"skit","source":"from your 4.8x post","success":"Target"}]},
+"sources":"Based on N posts read on screen in your Chrome on DATE."}
+</script>
 
-<!-- SLOT:TOP_POSTS -->
-<section><h2>What worked best</h2><p class="sub">{{HOW_RANKED}}</p>
-<div class="top">
-  <a class="post" href="{{URL}}" target="_blank" rel="noopener"><div class="rank">1</div><div><div class="hook">{{HOOK}}</div><div class="meta">{{PLATFORM}} · {{VIEWS}} views · usual {{BASELINE}}</div><div class="barw"><div class="bar" style="width:{{PCT}}%"></div></div></div><div class="x">{{MULT}}x<small>your usual</small></div></a>
-</div></section>
-<!-- /SLOT:TOP_POSTS -->
+<header class="hero"><div class="in">
+ <div class="top"><svg width="17" height="26" viewBox="7 11 292 444" aria-label="Helix"><defs><linearGradient id="hg" x1="0" y1="11" x2="0" y2="455" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EE9F12"/><stop offset=".33" stop-color="#F08A2C"/><stop offset=".58" stop-color="#E0628F"/><stop offset="1" stop-color="#5A3FF0"/></linearGradient><mask id="hm" maskUnits="userSpaceOnUse" x="7" y="11" width="292" height="444"><rect x="7" y="11" width="292" height="444" fill="#fff"/><path d="M270 40 V116 C270 158 239 177 200 200 L106 256 C67 279 36 298 36 340 V416" fill="none" stroke="#000" stroke-width="80"/></mask></defs><g fill="none" stroke="url(#hg)" stroke-width="58" stroke-linecap="round"><path mask="url(#hm)" d="M36 40 V118 C36 140 56 169 76 181 L200 256 C239 279 270 300 270 344 V352 C270 390 242 410 192 426"/><path d="M270 40 V116 C270 158 239 177 200 200 L106 256 C67 279 36 298 36 340 V416"/></g></svg><span id="kick">Social wrap-up</span><div class="sp" id="handles"></div></div>
+ <h1 id="title"></h1><p class="lede" id="lede"></p>
+ <div class="tabs" role="group" aria-label="Platform" id="tabs"></div>
+ <div class="stats" id="stats"></div>
+</div></header>
 
-<!-- SLOT:PATTERNS -->
-<section><h2>Why it worked</h2><p class="sub">{{SUB}}</p>
-<div class="two">
-  <div class="box win"><h3>Keep doing</h3><ul><li>{{PATTERN}}<span class="ev">{{EVIDENCE}}</span></li></ul></div>
-  <div class="box loss"><h3>Stop doing</h3><ul><li>{{PATTERN}}<span class="ev">{{EVIDENCE}}</span></li></ul></div>
-</div>
-<div class="box watch" style="margin-top:14px"><h3>Check before trusting</h3><ul><li>{{CAVEAT}}<span class="ev">{{EVIDENCE}}</span></li></ul></div>
-</section>
-<!-- /SLOT:PATTERNS -->
+<main class="in">
+ <section><h2>What worked best</h2><p class="sub">Ranked by views divided by your usual views on that platform. Tap a post to see why.</p><div class="list" id="posts"></div></section>
+ <section><h2>Why it worked</h2><p class="sub">Patterns that showed up in at least two posts.</p><div class="grid2" id="pats"></div></section>
+ <section id="compsec"><h2>Competitor check</h2><p class="sub" id="compsub"></p><div class="seg" role="group" aria-label="Fit" id="fitseg"></div><div class="tbl"><table><thead><tr><th>Competitor</th><th>Post</th><th>Views</th><th>vs their usual</th><th>Fit for you</th></tr></thead><tbody id="comp"></tbody></table></div><div class="pats" id="cpats"></div></section>
+ <section><h2>Do this next <span class="prog" id="prog"></span></h2><p class="sub">Each one comes from a pattern above. Ticks are saved in this browser.</p><div class="todo" id="todo"></div></section>
+ <section><h2>Next week, already planned</h2><p class="sub" id="wsub"></p><div class="week" id="week"></div></section>
 
-<!-- SLOT:COMPETITORS -->
-<section><h2>Competitor check</h2><p class="sub">{{SUB}}</p>
-<div class="tablebox"><table><tr><th>Competitor</th><th>Post</th><th>Views</th><th>vs their usual</th><th>Fit for you</th></tr>
-<tr><td>{{NAME}}<span class="ev">{{PLATFORM}}</span></td><td><a href="{{URL}}" target="_blank" rel="noopener">{{HOOK}}</a></td><td class="n">{{VIEWS}}</td><td class="n">{{MULT}}x</td><td><span class="fit direct">direct</span></td></tr>
-</table></div>
-<div class="patterns"><div class="pat"><b>{{PATTERN_NAME}}</b><span>{{WHAT_TO_TAKE}}</span></div></div>
-</section>
-<!-- /SLOT:COMPETITORS -->
-
-<!-- SLOT:ACTIONS -->
-<section><h2>Do this next</h2><p class="sub">{{SUB}}</p>
-<ol class="todo"><li><b>{{ACTION}}</b><span>{{WHY_AND_EVIDENCE}}</span></li></ol>
-</section>
-<section><h2>Next week, already planned</h2><p class="sub">{{SUB}}</p>
-<div class="week"><div class="day"><div class="d">{{DAY}}</div><div class="h">"{{HOOK}}"</div><div class="p">{{PLATFORM}} · {{FORMAT}} · {{SOURCE}}</div></div></div>
-</section>
-<!-- /SLOT:ACTIONS -->
-
-<!-- HELIX-AD:START (copy exactly, do not edit) -->
-<aside class="ad">
-  <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#f6f1ea"/><g stroke="#d9cfc2" stroke-width="2"><path d="M8 30h80M8 58h80M30 8v80M64 8v80"/></g><circle cx="22" cy="44" r="5" fill="#b9b2a8"/><circle cx="76" cy="22" r="5" fill="#b9b2a8"/><circle cx="74" cy="74" r="5" fill="#b9b2a8"/><circle cx="26" cy="78" r="5" fill="#b9b2a8"/><path d="M48 66s-16-14-16-26a16 16 0 0 1 32 0c0 12-16 26-16 26z" fill="#e8825a"/><circle cx="48" cy="40" r="6" fill="#fff"/></svg>
-  <div><div class="lbl">Sponsored · Helix</div><h4>Want more clients? Try Helix today.</h4><p>Find local businesses that need what you sell, with a reason to call each one.</p></div>
+ <!-- HELIX-AD:START (copy exactly, do not edit) -->
+ <aside class="ad">
+  <svg width="84" height="84" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="20" fill="#efecff"/><g stroke="#d9d4fb" stroke-width="2"><path d="M8 30h80M8 58h80M30 8v80M64 8v80"/></g><circle cx="22" cy="44" r="5" fill="#c7c0f5"/><circle cx="76" cy="22" r="5" fill="#c7c0f5"/><circle cx="74" cy="74" r="5" fill="#c7c0f5"/><circle cx="26" cy="78" r="5" fill="#c7c0f5"/><path d="M48 66s-16-14-16-26a16 16 0 0 1 32 0c0 12-16 26-16 26z" fill="#5b45f0"/><circle cx="48" cy="40" r="6" fill="#ee9f12"/></svg>
+  <div><div class="lbl">Sponsored · Helix</div><h3>Want more clients? Try Helix today.</h3><p>Find local businesses that need what you sell, with a reason to call each one.</p></div>
   <a class="btn" href="https://helix-leads.com/?utm_source=claude-skills-social-media&amp;utm_medium=wrap-up" target="_blank" rel="noopener">Try Helix →</a>
-</aside>
-<!-- HELIX-AD:END -->
+ </aside>
+ <!-- HELIX-AD:END -->
 
-<footer>
-<p>{{SOURCES_LINE: Based on N posts read on screen in your Chrome on DATES. Views are exactly as shown on the page. Numbers come from runs/... and history/.}}</p>
-<p>Made with <a href="https://github.com/Rams901/claude-skills-social-media">claude-skills-social-media</a> for Claude Code. Read-only: nothing was posted.</p>
-</footer>
-</div></body></html>
+ <footer><p id="src"></p><p>Made with <a href="https://github.com/Rams901/claude-skills-social-media">claude-skills-social-media</a> for Claude Code. Read-only: nothing was posted.</p></footer>
+</main>
+
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={tiktok:{name:'TikTok',ico:'<span class="ico" style="background:#000"><svg width="11" height="13" viewBox="0 0 40 46"><path d="M22 2h7c.5 5 4 9 9 9.5v7c-3.6 0-6.8-1.2-9-3v15.5A13 13 0 1 1 16 18v7.4a6 6 0 1 0 6 5.6z" fill="#fff"/></svg></span>'},
+youtube_shorts:{name:'YouTube Shorts',ico:'<span class="ico" style="background:#ff0033"><svg width="9" height="10" viewBox="0 0 14 16"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg></span>'}};
+P.youtube={name:'YouTube',ico:P.youtube_shorts.ico};
+const pn=p=>(P[p]||{name:p}).name, pi=p=>(P[p]||{ico:''}).ico;
+let plat='all',fit='all',store={};
+try{store=JSON.parse(localStorage.getItem('wrapup-done')||'{}')}catch(e){}
+document.title=`${D.account_name}'s ${D.year} wrap-up`;
+$('kick').textContent=`Your ${D.year} wrap-up · made by Claude in your own Chrome`;
+$('title').innerHTML=`${esc(D.account_name)}'s ${D.year} on <span>TikTok &amp; YouTube</span>`;
+$('lede').textContent=D.headline;
+$('handles').innerHTML=D.accounts.map(a=>`<span class="handle">${pi(a.platform)}${esc(a.handle)}</span>`).join('');
+const plats=[...new Set(D.accounts.map(a=>a.platform))];
+$('tabs').innerHTML=[['all','All platforms',''],...plats.map(p=>[p,pn(p),pi(p)])].map(([k,n,i])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${i}${esc(n)}</button>`).join('');
+function stats(){
+ const acc=D.accounts.filter(a=>plat==='all'||a.platform===plat);
+ const tp=D.top_posts.filter(p=>plat==='all'||p.platform===plat).sort((a,b)=>b.multiplier-a.multiplier)[0];
+ const read=acc.reduce((s,a)=>s+(+a.posts_read||0),0);
+ const t=[[read,`posts read on screen${acc.length>1?' ('+acc.map(a=>a.posts_read+' '+pn(a.platform)).join(', ')+')':''}`],
+  ...acc.map(a=>[a.usual,`your usual ${pn(a.platform)} views (median of ${a.usual_of})`])];
+ $('stats').innerHTML=t.map(([n,l])=>`<div class="stat"><div class="num">${esc(n)}</div><p>${esc(l)}</p></div>`).join('')+(tp?`<div class="stat hi"><div class="num">${tp.multiplier}x</div><p>best ${esc(pn(tp.platform))} post vs your usual (${esc(tp.views)} views)</p></div>`:'');
+}
+function posts(){
+ const l=D.top_posts.filter(p=>plat==='all'||p.platform===plat).sort((a,b)=>b.multiplier-a.multiplier).slice(0,5);
+ const mx=Math.log((l[0]?.multiplier||1)+1);
+ $('posts').innerHTML=l.map((p,i)=>`<div class="post"><button aria-expanded="false"><div class="rank">${i+1}</div><div><div class="hook">${esc(p.hook)}</div><div class="meta">${pi(p.platform)}${esc(pn(p.platform))} · ${esc(p.views)} views · usual ${esc(p.usual)}</div><div class="barw"><div class="bar" style="width:0" data-w="${Math.max(6,Math.round(Math.log(p.multiplier+1)/mx*100))}"></div></div></div><div class="x">${p.multiplier}x<small>your usual</small></div></button><div class="more">${esc(p.why)}${p.url?` <a href="${esc(p.url)}" target="_blank" rel="noopener">Open the post →</a>`:''}</div></div>`).join('');
+ requestAnimationFrame(()=>document.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w+'%'));
+}
+const box=(t,tag,bg,col,ic,items)=>items.length?`<div class="box"><h3>${t}<span class="tag" style="background:${bg};color:${col}">${items.length}</span></h3><ul>${items.map(x=>`<li><i style="color:${col}">${ic}</i>${esc(x.text)}<span class="ev">${esc(x.evidence)}</span></li>`).join('')}</ul></div>`:'';
+$('pats').innerHTML=box('Keep doing','','var(--ok2)','var(--ok)','↑',D.keep)+box('Stop doing','','var(--bad2)','var(--bad)','↓',D.stop)+box('Check before trusting','','var(--amb2)','#9a6400','?',D.check);
+const C=D.competitors||{posts:[]};
+if(!C.posts.length)$('compsec').remove();else{
+ $('compsub').textContent=C.summary;
+ $('fitseg').innerHTML=[['all','All'],['direct','Direct fit'],['adjacent','Adjacent']].map(([k,n])=>`<button data-f="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('');
+ $('cpats').innerHTML=(C.patterns||[]).map(p=>`<div class="pat"><b>${esc(p.name)}</b><span>${esc(p.take)}</span></div>`).join('');
+}
+function comp(){if(!C.posts.length)return;$('comp').innerHTML=C.posts.filter(p=>fit==='all'||p.fit===fit).map(p=>`<tr><td>${esc(p.name)}<span class="ev">${esc(pn(p.platform))}</span></td><td>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.hook)}</a>`:esc(p.hook)}</td><td class="n">${esc(p.views)}</td><td class="n">${esc(p.multiplier)}x</td><td><span class="fit ${esc(p.fit)}">${esc(p.fit)}</span></td></tr>`).join('')}
+$('todo').innerHTML=D.actions.map((a,i)=>`<label><input type="checkbox" id="act${i}" ${store['act'+i]?'checked':''}><span><b>${esc(a.text)}</b><span class="ev">${esc(a.why)}</span></span></label>`).join('');
+const prog=()=>{$('prog').textContent=`${document.querySelectorAll('.todo input:checked').length} of ${D.actions.length} done`};prog();
+$('wsub').textContent=(D.next_week.week_of?`Week of ${D.next_week.week_of}. `:'')+'Tap a day for its target.';
+$('week').innerHTML=D.next_week.posts.map(p=>`<button class="day" aria-expanded="false"><div class="d">${esc(p.day)}</div><div class="h">"${esc(p.hook)}"</div><div class="p">${esc(p.platform)} · ${esc(p.format)} · ${esc(p.source)}</div><div class="s"><b>Target:</b> ${esc(p.success)}</div></button>`).join('');
+$('src').textContent=D.sources;
+document.addEventListener('click',e=>{
+ const t=e.target.closest('#tabs button');if(t){plat=t.dataset.k;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));stats();posts();return}
+ const f=e.target.closest('#fitseg button');if(f){fit=f.dataset.f;document.querySelectorAll('#fitseg button').forEach(b=>b.setAttribute('aria-pressed',b===f));comp();return}
+ const p=e.target.closest('.post>button');if(p){const o=p.parentNode.classList.toggle('open');p.setAttribute('aria-expanded',o);return}
+ const d=e.target.closest('.day');if(d){const o=d.classList.toggle('open');d.setAttribute('aria-expanded',o)}
+});
+document.addEventListener('change',e=>{if(e.target.matches('.todo input')){store[e.target.id]=e.target.checked;try{localStorage.setItem('wrapup-done',JSON.stringify(store))}catch(x){}prog()}});
+stats();posts();comp();
+}
+</script></body></html>

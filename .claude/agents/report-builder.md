@@ -1,6 +1,6 @@
 ---
 name: report-builder
-description: Builds the year wrap-up page (wrap-up.html) from history/ and the latest self and competitors runs. Use after post-scorer and idea-planner have finished, when the loop runs in wrap-up mode.
+description: Builds the interactive year wrap-up page (wrap-up.html) from history/ and the latest self and competitors runs. Use after post-scorer and idea-planner have finished, when the loop runs in wrap-up mode.
 model: opus
 effort: medium
 maxTurns: 12
@@ -13,4 +13,4 @@ You build the wrap-up page. Follow the preloaded building-wrap-up skill. The del
 
 If that skill is not in your context, read `.claude/skills/building-wrap-up/SKILL.md` and follow it.
 
-Do not browse and do not publish. Return the file path, the title sentence, and the counts.
+Do not browse. The main session publishes the page as an artifact when it can. Return the file path, the headline, and the counts.

@@ -35,9 +35,11 @@ Add a focus after the mode, such as a competitor name (`/running-ads-loop compet
 
 ## Your year wrap-up
 
-`/running-ads-loop wrap-up` turns the latest runs and the saved history into one page you can open in any browser (`runs/<date>-wrap-up/wrap-up.html`). Every number on it was read on screen.
+`/running-ads-loop wrap-up` turns the latest runs and the saved history into one interactive page: your usual views, your best posts ranked by how far they beat them, why they worked, the competitor check, action items you can tick off, and next week's plan. Filter by platform, tap a post to see why it worked, filter competitors by fit.
 
-<p align="center"><img src="media/wrap-up-example.png" width="620" alt="Example wrap-up page: posts read, usual views, best posts ranked by how far they beat the usual"></p>
+If your Claude Code session has the Claude artifacts connector, it publishes the page as a Claude artifact, so you can share the link from claude.ai. Otherwise it saves `runs/<date>-wrap-up/wrap-up.html`, which opens in any browser. Every number on it was read on screen.
+
+<p align="center"><a href="media/wrap-up-demo.mp4"><img src="media/wrap-up-demo.gif" width="380" alt="Clicking through the wrap-up dashboard"></a>&nbsp;&nbsp;<img src="media/wrap-up-example.png" width="420" alt="Example wrap-up page"></p>
 
 It includes a small sponsored card for [Helix](https://helix-leads.com/?utm_source=claude-skills-social-media&utm_medium=readme), the tool that finds local businesses that need what you sell.
 
@@ -49,7 +51,7 @@ It includes a small sponsored card for [Helix](https://helix-leads.com/?utm_sour
 2. **Scout:** the `post-scout` subagent (Sonnet) opens each account in Chrome and copies captions and view counts exactly as shown.
 3. **Score:** `post-scorer` (Opus) compares every post to the account's median views and rates hook, fit and proof. Each judgment quotes the post, and each number shows its formula.
 4. **Plan:** `idea-planner` (Opus) writes next week's posts. Each one has a day, platform, hook, beats and the evidence behind it.
-5. **Wrap-up** (optional): `report-builder` (Opus) turns it all into `wrap-up.html`.
+5. **Wrap-up** (optional): `report-builder` (Opus) turns it all into an interactive `wrap-up.html`, published as a Claude artifact when possible.
 
 It also remembers between runs. `history/` keeps a row per post, competitor wins, up to 15 learnings and past plans, so the next run builds on the last one and doesn't repeat a hook.
 

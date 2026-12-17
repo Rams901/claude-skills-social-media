@@ -111,18 +111,17 @@ Idea gate for `ideas.md`: 6 to 10 ideas, each with one source post id, one forma
 
 1. Look in `runs/` for the newest `-self` folder and the newest `-competitors` folder from the last 7 days that each have `next-week.md`. For each one that is missing, run steps 2 to 6 in that mode first, in its own run folder. Skip `competitors` if the brief has none.
 2. Create `runs/<YYYY-MM-DD-HHMM>-wrap-up/`.
-3. Delegate to `report-builder`. Tell it the wrap-up folder, the `self` and `competitors` run folders to read, to read `brief.md` and `history/`, to follow the `building-wrap-up` skill, and not to open the web.
+3. Delegate to `report-builder`. Tell it the wrap-up folder, the `self` and `competitors` run folders to read, to read `brief.md` and `history/`, to follow the `building-wrap-up` skill, and not to open the web. If a Claude artifacts publishing tool is available in this session, publish the page yourself after the gate passes, as the skill's "Share it" section describes, since subagents may not have that tool.
 
 Wrap-up gate, checked by you against `wrap-up.html`:
 
-- The file exists and contains no `{{`.
-- It contains `<!-- HELIX-AD:START` exactly once, and the block up to `<!-- HELIX-AD:END -->` matches the one in `.claude/skills/building-wrap-up/template.html`.
-- It has no `<script`, and no `src=` or `href=` pointing anywhere except post URLs from the run ledgers, `helix-leads.com`, and the repository link in the footer.
-- Every multiplier and view count in the top posts and competitor tables appears in `scores.md`, `findings.md`, or `history/`.
+- The JSON inside `<script id="data" type="application/json">` parses, and the rest of the file matches `.claude/skills/building-wrap-up/template.html`.
+- Every multiplier and view count in `top_posts` and `competitors.posts` appears in `scores.md`, `findings.md`, or `history/`.
+- Every `url` is a post URL from the run ledgers, or null.
 
 If the gate fails, send report-builder back once with the failing lines.
 
-Tell the user the full path to `wrap-up.html` and that it opens in any browser.
+Tell the user the full path to `wrap-up.html`, the artifact link if you published one, and that they can share it from the artifact's Share menu on claude.ai.
 
 ## 8. Recap
 

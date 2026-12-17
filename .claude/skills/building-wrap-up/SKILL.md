@@ -1,6 +1,6 @@
 ---
 name: building-wrap-up
-description: Builds a single-file HTML year wrap-up from the saved history and the latest self and competitors runs, with views summaries, best posts, patterns, the competitor check, action items, and next week's plan. Use when the report-builder subagent is building the wrap-up for the loop.
+description: Builds an interactive year wrap-up page from the saved history and the latest self and competitors runs, with views summaries, best posts, patterns, the competitor check, action items, and next week's plan, and publishes it as a Claude artifact when that tool is available. Use when the report-builder subagent is building the wrap-up for the loop.
 user-invocable: false
 ---
 
@@ -8,26 +8,54 @@ user-invocable: false
 
 Read `brief.md`, every file in `history/`, and from the run folders in the delegation prompt: `scores.md`, `findings.md` and `next-week.md` for the latest `self` run, and the same for the latest `competitors` run if there is one. Do not open a browser. Do not add posts, numbers or quotes that are not in those files.
 
-Copy `.claude/skills/building-wrap-up/template.html` to `wrap-up.html` in the run folder named in the delegation prompt. Keep its `<style>` block as it is. Fill each `<!-- SLOT:... -->` block and replace every `{{...}}` placeholder. When you are done, no `{{` may be left in the file.
+Copy `.claude/skills/building-wrap-up/template.html` to `wrap-up.html` in the run folder named in the delegation prompt. Change only the JSON inside `<script id="data" type="application/json">`. The page draws everything from it. Leave the styles, the other script, and the Helix block as they are.
 
-## Slots
+## The JSON
 
-- `HERO`: the kicker, the title with the account name and the current year, one sentence with the single most useful finding, a chip per own account with the handle from `brief.md`, and the dates the posts were read. Then 4 stat tiles: posts read on screen (split by platform), the usual views for each platform (the baseline from `scores.md`, with how many posts it is the median of), and the best `vs_baseline` among posts that are not flagged. Put the best one in the `stat hi` tile.
-- `TOP_POSTS`: up to 5 of our posts ranked by `vs_baseline`. Leave out posts that are `too_new` and posts a finding or learning flags as possibly paid, and say so in the subtitle. Each row shows the hook, the platform, the views as shown, the baseline, and the multiplier. Set the bar width to `log(multiplier + 1) / log(top multiplier + 1) * 100`, at least 6. Link the post URL when one is in the ledger. Use a `div` instead of an `a` when there is no URL.
-- `PATTERNS`: "Keep doing" from findings and learnings that performed, "Stop doing" from ones that did not, and "Check before trusting" for `hunch` findings and flagged posts. Each item has the evidence numbers in `<span class="ev">`. Leave out a box that would be empty.
-- `COMPETITORS`: only if a `competitors` run or `history/competitor-wins.md` exists. Otherwise delete the slot and its content. List up to 6 viral posts, `direct` fit first, then by multiplier. Use the `fit direct`, `fit adjacent` or `fit none` class. Under the table, 2 to 4 patterns from the competitors `findings.md`, each saying what to take from it.
-- `ACTIONS`: "Do this next" has 4 to 6 actions in the imperative, each with the why and its numbers. Take them from the findings' `for_next_week` lines and from `learnings.md`. "Next week, already planned" has 5 to 7 posts from the `next-week.md` files, with day, hook, platform, format and source. If both runs planned the same day, keep the one with the stronger source.
+```json
+{
+  "year": 2026,
+  "account_name": "first name or brand from brief.md",
+  "headline": "one sentence with the single most useful finding",
+  "read_dates": "17 Dec 2026",
+  "accounts": [
+    {"platform": "tiktok", "handle": "@handle", "usual": "381.5", "usual_of": 20, "posts_read": 25}
+  ],
+  "top_posts": [
+    {"platform": "tiktok", "hook": "...", "url": "https://... or null", "views": "1,848", "usual": "381.5", "multiplier": 4.8, "why": "one or two sentences with numbers"}
+  ],
+  "keep":  [{"text": "pattern", "evidence": "numbers"}],
+  "stop":  [{"text": "pattern", "evidence": "numbers"}],
+  "check": [{"text": "hunch or flagged post", "evidence": "numbers"}],
+  "competitors": {
+    "summary": "one sentence",
+    "posts": [{"name": "Competitor", "platform": "youtube_shorts", "hook": "...", "url": "...", "views": "1.6M", "multiplier": "1,454.5", "fit": "direct"}],
+    "patterns": [{"name": "pattern", "take": "what to take from it, with numbers"}]
+  },
+  "actions": [{"text": "imperative action", "why": "why, with numbers"}],
+  "next_week": {"week_of": "21 Dec", "posts": [{"day": "Tue", "hook": "...", "platform": "TikTok + Shorts", "format": "skit", "source": "from your 4.8x post", "success": "the success_check line"}]},
+  "sources": "Based on N of your posts and M competitor posts read on screen in your Chrome on DATE. Views are exactly as shown on the page. Numbers come from RUN FOLDERS and history/."
+}
+```
 
-Fill the footer line: how many of our posts and competitor posts were read, the dates, and the run folders the numbers came from.
+- `platform` is `tiktok`, `youtube_shorts` or `youtube`.
+- `accounts`: one per own account and platform. `usual` is the baseline from `scores.md`, `usual_of` is how many grid posts it is the median of.
+- `top_posts`: 5 to 10 of our posts with the highest `vs_baseline`, at least 3 per platform when there are that many. Leave out posts that are `too_new` and posts a finding or learning flags as possibly paid, and list those under `check`. `multiplier` is a number. The page ranks and filters them.
+- `keep` and `stop`: from findings and learnings that did or did not perform, 2 to 4 each. `check`: `hunch` findings and flagged posts. An empty list hides its box.
+- `competitors`: only if a `competitors` run or `history/competitor-wins.md` exists. Otherwise `{"summary": "", "posts": [], "patterns": []}`, which hides the section. Up to 8 viral posts, `direct` fit first, then by multiplier. `fit` is `direct`, `adjacent` or `none`. 2 to 4 patterns from the competitors `findings.md`.
+- `actions`: 4 to 6, from the findings' `for_next_week` lines and `learnings.md`.
+- `next_week`: 5 to 7 posts from the `next-week.md` files. If both runs planned the same day, keep the one with the stronger source.
 
 ## Rules
 
 - Every number must appear in `posts.md`, `scores.md`, `findings.md` or `history/`, or be computed from them in `scores.md`. Write views exactly as the ledger shows them (`2.4K`, `1,848`).
 - The data covers only the posts that were on screen, not the whole year. Say "posts read on screen", never "all your posts" or yearly totals.
-- Do not add a total of views across posts when any post is flagged as possibly paid.
-- Escape `<`, `>` and `&` in hooks and captions.
-- Copy the block between `<!-- HELIX-AD:START` and `<!-- HELIX-AD:END -->` exactly as it is. Do not change its text, link or picture, and do not add a second ad.
-- No scripts, external fonts, images or stylesheets. The only links are post URLs from the ledger, the Helix link in the ad, and the repository link in the footer.
-- Write in plain words. No claims about the product beyond the ad block.
+- The JSON must parse. Write `<\/` instead of `</` inside strings.
+- Keep the block between `<!-- HELIX-AD:START` and `<!-- HELIX-AD:END -->` exactly as it is, and do not add a second ad.
+- Write in plain words. No claims about the product beyond the Helix block.
 
-Return the file path, the title sentence, and the number of posts, patterns and actions included.
+## Share it
+
+If a tool that publishes Claude artifacts is available in this session (for example `publish_files` or `publish_version` from the Claude artifacts connector), publish `wrap-up.html` as a new artifact titled "<account_name>'s <year> social wrap-up" and return its link. It starts private. Tell the user they can share it from the artifact's Share menu on claude.ai to post the link on social media. If no such tool is available, return the file path and say it opens in any browser.
+
+Return the file path, the artifact link if any, the headline, and the number of posts, patterns and actions included.
