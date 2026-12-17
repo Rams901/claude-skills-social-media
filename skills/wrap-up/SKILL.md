@@ -80,7 +80,7 @@ Split the work into shards and start one `social:post-scout` per shard, all in o
 - `self`: one shard per platform in `own_accounts` (id prefix `t` for TikTok, `y` for YouTube). Limits: grid views for up to 20 recent posts, and full detail for up to 12 posts.
 - `competitors`: one shard per competitor, up to 4 (id prefixes `c1`, `c2`, and so on). For each of its platforms: grid views for up to 12 recent posts, and full detail for the 4 most popular plus 2 recent posts.
 
-Run at most 6 scouts at once. If there are more shards, start the rest as soon as the first batch is back. Tell each scout its run folder, mode, shard, limits, output file `posts-<prefix>.md`, and id prefix, that other scouts share the Chrome tab group, and that everything is read-only.
+Run at most 3 scouts at once, always. If there are more shards, start the next batch of up to 3 as soon as the previous batch is back. Tell each scout its run folder, mode, shard, limits, output file `posts-<prefix>.md`, and id prefix, that other scouts share the Chrome tab group, and that everything is read-only.
 
 When they are all back, merge each run folder's shard files into one `posts.md`: the account blocks first, then the posts, keeping their prefixed ids. Set `status` to `ok` if every shard is `ok`, `blocked` if every shard is `blocked`, and `partial` otherwise.
 
