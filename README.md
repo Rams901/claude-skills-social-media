@@ -33,13 +33,21 @@ The terminal and the desktop app share plugin settings, so installing in one mak
 
 ## Run it
 
-With Chrome turned on (`claude --chrome`, or `/chrome` in a session), type:
+### In the Claude desktop app
+
+1. Open the **Code** tab and pick the folder you want the wrap-up saved in.
+2. Make sure Chrome is connected: type `/chrome` in the chat if it isn't.
+3. Type `/social:wrap-up` and send it, or just write it in plain words, for example:
 
 ```
-/social:wrap-up
+Make my 2026 social media wrap-up
 ```
 
-On the first run, Claude asks for your product, your handles and your competitors, and saves them to `brief.md` in the folder you started Claude Code from.
+### In the terminal
+
+Start Claude Code with Chrome (`claude --chrome`), then type `/social:wrap-up` or the same plain sentence.
+
+On the first run, Claude asks for your product, your handles and your competitors, and saves them to `brief.md` in that folder. Add `--skip-competitors` to skip the competitor check.
 
 ## What you get
 

@@ -2,7 +2,6 @@
 name: wrap-up
 description: Builds your social media year wrap-up. Reads your own TikTok and YouTube posts and your competitors' in Chrome, scores them against each account's usual views, plans next week's posts, and turns it all into one interactive page. Delegates to the post-scout, post-scorer, idea-planner, and report-builder subagents. Use when the user types /social:wrap-up or asks for a wrap-up of their social media.
 argument-hint: "[--skip-competitors] [--rebuild]"
-disable-model-invocation: true
 ---
 
 # Build the wrap-up
