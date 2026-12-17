@@ -1,7 +1,7 @@
 {
   "name": "social",
   "displayName": "Social wrap-up",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your TikTok and YouTube wrap-up, built by your own Claude: reads your posts and your competitors' in Chrome, finds what beat your usual views, and builds an interactive page you can share.",
   "author": { "name": "Ramsis Hammadi", "url": "https://github.com/Rams901" },
   "repository": "https://github.com/Rams901/claude-skills-social-media",
